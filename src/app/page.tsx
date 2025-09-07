@@ -8,9 +8,8 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import ImagePreviewer from "@/components/ImagePreviewer";
 import NCImageUploader from "@/components/NCImageUploader";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 
-// Mock Data
 const mockManagers = [
   { id: "ENG001", name: "Alice Johnson", department: "Engineering" },
   { id: "ENG002", name: "Tanvir Ahamed", department: "Engineering" },
@@ -399,17 +398,7 @@ export default function Home() {
                 {imagePreview?.length > 0 ? (
                   <ImagePreviewer setImageFiles={setImageFiles} imagePreview={imagePreview} setImagePreview={setImagePreview} />
                 ) : (
-                  <NCImageUploader
-                    setImageFiles={(files) => {
-                      setImageFiles(files);
-                      if (files.length > 0) {
-                        form.setValue("profilePicture", files[0]);
-                        setImagePreview(files.map((file) => URL.createObjectURL(file)));
-                      }
-                    }}
-                    setImagePreview={setImagePreview}
-                    label="Profile picture"
-                  />
+                  <NCImageUploader setImageFiles={setImageFiles} setImagePreview={setImagePreview} label="Profile picture" />
                 )}
               </div>
             </FormControl>
@@ -601,6 +590,7 @@ export default function Home() {
         <FormField
           key={skill}
           control={form.control}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           name={`experience.${skill}` as any}
           render={({ field }) => (
             <FormItem>
